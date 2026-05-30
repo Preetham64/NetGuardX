@@ -1,13 +1,11 @@
 import { Routes, Route, Navigate, Outlet } from "react-router-dom";
+import { useState, useEffect } from "react";
 import Sidebar from "./components/Sidebar";
-
 import Dashboard from "./pages/Dashboard";
 import TrafficAnalytics from "./pages/TrafficAnalytics";
 import AlertsIncidents from "./pages/AlertsIncidents";
 import AuditLogs from "./pages/AuditLogs";
 import Login from "./pages/Login";
-
-// ✅ ADD THIS IMPORT
 import AddUser from "./pages/AddUser";
 
 function ProtectedLayout() {
@@ -21,7 +19,6 @@ function ProtectedLayout() {
   );
 }
 
-// ✅ ADMIN-ONLY ROUTE WRAPPER
 function AdminRoute({ children }) {
   const user = (() => {
     try {
@@ -30,30 +27,39 @@ function AdminRoute({ children }) {
       return null;
     }
   })();
-
   if (!user || user.role !== "admin") {
     return <Navigate to="/" />;
   }
-
   return children;
 }
 
 function App() {
-  const isAuthenticated = localStorage.getItem("auth") === "true";
+  const [isAuthenticated, setIsAuthenticated] = useState(localStorage.getItem("auth") === "true");
+
+  useEffect(() => {
+    const handleStorage = () => {
+      setIsAuthenticated(localStorage.getItem("auth") === "true");
+    };
+    window.addEventListener("storage", handleStorage);
+    const interval = setInterval(() => {
+      setIsAuthenticated(localStorage.getItem("auth") === "true");
+    }, 500);
+    return () => {
+      window.removeEventListener("storage", handleStorage);
+      clearInterval(interval);
+    };
+  }, []);
 
   return (
     <div className="bg-[#0b1220] min-h-screen text-white">
       <Routes>
         <Route path="/login" element={<Login />} />
-
         {isAuthenticated ? (
           <Route path="/*" element={<ProtectedLayout />}>
             <Route index element={<Dashboard />} />
             <Route path="traffic" element={<TrafficAnalytics />} />
             <Route path="alerts" element={<AlertsIncidents />} />
             <Route path="logs" element={<AuditLogs />} />
-
-            {/* ✅ ADD USER PAGE (ADMIN ONLY) */}
             <Route
               path="add-user"
               element={

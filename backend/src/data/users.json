@@ -9,7 +9,7 @@
   {
     "id": "admin-1",
     "email": "admin@netguardx.com",
-    "passwordHash": "$2b$10$0hHusJ.YYsEqahKeYpfxkObpvLRDfi9jxJHidP8CLTVRduUINjEY2",
+    "passwordHash": "$2b$10$JwUS4252eQs6Mro1D8hjjOlTheosSE0k4dMqr8FlxPGO270Wi4TYK",
     "role": "admin",
     "createdAt": "2026-02-21T00:00:00.000Z"
   }
