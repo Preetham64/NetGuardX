@@ -1,0 +1,16 @@
+[
+  {
+    "id": "u-1771620584990",
+    "email": "preetham64@gmail.com",
+    "passwordHash": "$2b$10$HGAc3PX5g/nXbVnGpa4uw.ZziqNF18UhV23y2.oCoISRAMIUrtFjq",
+    "role": "tester",
+    "createdAt": "2026-02-20T20:49:44.990Z"
+  },
+  {
+    "id": "admin-1",
+    "email": "admin@netguardx.com",
+    "passwordHash": "$2b$10$0hHusJ.YYsEqahKeYpfxkObpvLRDfi9jxJHidP8CLTVRduUINjEY2",
+    "role": "admin",
+    "createdAt": "2026-02-21T00:00:00.000Z"
+  }
+]
